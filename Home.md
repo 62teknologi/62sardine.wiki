@@ -42,12 +42,72 @@
 **_Perform standard file operations such as finding, uploading, and deleting._**
 **_62sardine is a valuable asset for developers, offering a comprehensive set of tools for efficient file management and data export in various applications._**
 
+## Installation
 
+1. **clone this repo**
+```
+git clone https://github.com/62teknologi/62sardine.git
+```
 
+2. **Init submodule**
+```
+git submodule update --init --recursive
+```
 
+3. **Update submodule**
+```
+git submodule update --recursive --remote
+```
 
+4. **Build Binary**
+```
+go build main.go
+```
 
+5. **Move the binary files to the microservice/sardine/bin/ Folder**
 
+6. **add `.env` file to /bin**
+
+**Example .env**
+
+```
+HTTP_SERVER_ADDRESS="0.0.0.0:10082"
+FILESYSTEM_DISK="local|s3|do|gcs|oss"
+FILESYSTEM_FOLDER=sardine-services
+APP_URL=http://localhost:8000
+
+AWS_ACCESS_KEY_ID=AWS_ACCESS_KEY_ID
+AWS_ACCESS_KEY_SECRET=AWS_ACCESS_KEY_SECRET
+AWS_REGION=AWS_REGION
+AWS_BUCKET=AWS_BUCKET
+AWS_URL=AWS_URL
+AWS_ENDPOINT=AWS_ENDPOINT
+
+DO_ACCESS_KEY_ID=DO_ACCESS_KEY_ID
+DO_ACCESS_KEY_SECRET=DO_ACCESS_KEY_SECRET
+DO_REGION=DO_REGION
+DO_BUCKET=DO_BUCKET
+DO_URL=DO_URL
+DO_ENDPOINT=DO_ENDPOINT
+
+MINIO_ACCESS_KEY_ID=MINIO_ACCESS_KEY_ID
+MINIO_ACCESS_KEY_SECRET=MINIO_ACCESS_KEY_SECRET
+MINIO_REGION=MINIO_REGION
+MINIO_BUCKET=MINIO_BUCKET
+MINIO_URL=MINIO_URL
+MINIO_ENDPOINT=MINIO_ENDPOINT
+MINIO_SSL=true
+
+GOOGLE_GCS_PATH=GOOGLE_GCS_PATH
+GOOGLE_GCS_BUCKET=GOOGLE_GCS_BUCKET
+GOOGLE_GCS_URL=GOOGLE_GCS_URL
+
+ALIYUN_ACCESS_KEY_ID=ALIYUN_ACCESS_KEY_ID
+ALIYUN_ACCESS_KEY_SECRET=ALIYUN_ACCESS_KEY_SECRET
+ALIYUN_BUCKET=ALIYUN_BUCKET
+ALIYUN_URL=ALIYUN_URL
+ALIYUN_ENDPOINT=ALIYUN_ENDPOINT
+```
 
 ## Usage Examples:
 
@@ -68,5 +128,5 @@ exportRequest := ExportPDFRequest{
 controllers.ExportPDF(ctx, exportRequest)
 ```
 
-
 62sardine empowers developers with a set of powerful tools for managing and exporting files, making it a valuable asset in various applications.
+
